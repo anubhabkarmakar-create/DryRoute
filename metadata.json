@@ -1,0 +1,6 @@
+{
+  "name": "DryRoute",
+  "description": "Smart rainfall and flood-risk travel recommendation prototype for college students in Kolkata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

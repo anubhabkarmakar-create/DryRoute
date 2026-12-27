@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite-950: #09090b;
+  --color-graphite-900: #111113;
+  --color-graphite-850: #18181b;
+  --color-graphite-800: #27272a;
+  --color-graphite-700: #3f3f46;
+  --color-graphite-500: #71717a;
+  --color-graphite-400: #a1a1aa;
+  --color-graphite-100: #f4f4f5;
+  --color-cyan-nav: #22d3ee;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+/* Precision automotive-grade translucent surfaces */
+.panel-surface {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+}
+
+.panel-float {
+  background-color: rgba(9, 9, 11, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #27272a;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
+}
+
+.panel-float-elevated {
+  background-color: rgba(24, 24, 27, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #27272a;
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.8);
+}
+
+.cinema-photo {
+  filter: saturate(1.12) contrast(1.06) brightness(0.95);
+}
+
+@keyframes routeDash {
+  from {
+    stroke-dashoffset: 38;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.route-flow-line {
+  animation: routeDash 2.1s linear infinite;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: viewFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-flow-line,
+  .view-enter {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Minimal monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Neutral date/time picker icons */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) grayscale(1);
+  cursor: pointer;
+}
